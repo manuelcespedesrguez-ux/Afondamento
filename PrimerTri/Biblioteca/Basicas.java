@@ -192,4 +192,23 @@ public class Basicas {
 
         print2DArray(finalResult);
     }
+
+    //  Determinante de una matriz 3x3
+    public static int determinant3x3(int[][] array) {
+
+        int rows = array.length;
+        int cols = array[0].length;
+
+        if (rows != 3 || cols != 3) {
+            throw new IllegalArgumentException("A ver espantapájaros que tiene que ser 3x3");
+        }
+
+        int determinant = (array[0][0] * array[1][1] * array[2][2] +
+                          array[0][1] * array[1][2] * array[2][0] + 
+                          array[0][2] * array[1][0] * array[2][1]) -
+                          (array[0][2] * array[1][1] * array[2][0] + 
+                          array[0][0] * array[1][2] * array[2][1] + 
+                          array[0][1] * array[1][0] * array[2][2]); 
+        return determinant;
+    }
 }
