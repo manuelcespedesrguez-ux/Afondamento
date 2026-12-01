@@ -6,6 +6,7 @@ public class Ejercicio3 {
 
     // funcion que rellena una matriz de enteros desde teclado
     public static int[][] fillFromKeyboard(int rows, int cols) {
+        @SuppressWarnings("resource")
         Scanner sc = new Scanner(System.in);
         int[][] array = new int[rows][cols];
         System.out.println("Añade " + (rows * cols) + " números enteros: ");
