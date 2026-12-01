@@ -1,7 +1,7 @@
 package SegunTri;
 
 public class Basicas2 {
-    
+
     public static int[][] fillFromKeyboard(int rows, int cols) {
         @SuppressWarnings("resource")
         java.util.Scanner sc = new java.util.Scanner(System.in);
@@ -34,6 +34,62 @@ public class Basicas2 {
             }
             System.out.println("|");
         }
+    }
+
+    public static void print2DArrayDouble(double[] array) {
+        for (double value : array) {
+            System.out.printf("%.4f ", value);
+        }
+        System.out.println();
+    }
+
+    public static int determinant2x2(int[][] m) {
+        return m[0][0] * m[1][1] - m[0][1] * m[1][0];
+    }
+
+    public static double[][] inverse2x2(int[][] m) {
+        int det = determinant2x2(m);
+        double[][] inv = new double[2][2];
+
+        if (det == 0) {
+            throw new IllegalArgumentException("La matriz no tiene inversa (determinante = 0).");
+        }
+
+        inv[0][0] = (double)  m[1][1] / det;
+        inv[0][1] = (double) -m[0][1] / det;
+        inv[1][0] = (double) -m[1][0] / det;
+        inv[1][1] = (double)  m[0][0] / det;
+        return inv;
+    }
+
+    public static double[] solveLinearSystem(int[][] coeficientes, int[][] independientes) {
+        int n = coeficientes.length;
+        if (coeficientes[0].length != n) {
+            throw new IllegalArgumentException("La matriz de coeficientes debe ser cuadrada");
+        }
+        if (independientes.length != n || independientes[0].length != 1) {
+            throw new IllegalArgumentException("La matriz de constantes debe ser de dimension " + n + "x1");
+        }
+
+        double[][] inv;
+        if (n == 2) {
+            inv = inverse2x2(coeficientes);
+        } else if (n == 3) {
+            inv = inverse(coeficientes);
+        } else {
+            throw new IllegalArgumentException("Solo se soportan sistemas 2x2 o 3x3");
+        }
+
+        double[] solucion = new double[n];
+        for (int i = 0; i < n; i++) {
+            double suma = 0.0;
+            for (int j = 0; j < n; j++) {
+                suma += inv[i][j] * independientes[j][0];
+            }
+            solucion[i] = suma;
+        }
+
+        return solucion;
     }
 
     public static int determinant3x3(int[][] m) {
@@ -104,6 +160,4 @@ public class Basicas2 {
         }
         return res;
     }
-
-    
 }
